@@ -1,0 +1,24 @@
+
+이걸로 db에 접근하는것
+
+docker exec -it devview-mysql bash
+mysql -u root -p
+create database article_view;
+use article_view;
+
+
+
+create table article_view_count (
+                                    article_id bigint not null primary key,
+                                    view_count bigint not null
+);
+
+create table outbox (
+                        outbox_id bigint not null primary key,
+                        shard_key bigint not null,
+                        event_type varchar(100) not null,
+                        payload varchar(5000) not null,
+                        created_at datetime not null
+);
+
+create index idx_shard_key_created_at on outbox(shard_key asc, created_at asc);

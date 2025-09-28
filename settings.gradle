@@ -1,0 +1,13 @@
+rootProject.name = 'Devview'
+
+
+
+include 'service'
+include 'service:like'
+include 'service:view'
+include 'service:cs-article'
+include 'common'
+include 'common:snowflake'
+include 'common:data-serializer'
+include 'common:event'
+include 'common:outbox-message-relay'
